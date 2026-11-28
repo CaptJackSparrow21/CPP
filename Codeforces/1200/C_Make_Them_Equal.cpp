@@ -9,12 +9,9 @@ signed main() {
 
     int t; cin >> t;
     while(t--) {
-        int n, k;
-        cin >> n >> k;
-        vector<int> b(n), c(n);
-        for(int &i : b) cin >> i;
-        for(int &i : c) cin >> i;
-
+        int n; char c;
+        cin >> n >> c;
+        string s; cin >> s;
         
     }
 
