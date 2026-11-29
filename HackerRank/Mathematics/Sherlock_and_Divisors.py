@@ -6,9 +6,13 @@ for _ in range(t) :
     if n % 2 :
         print(0)
     else :
+        n //= 2
         ans = 0
-        while n > 1 :
-            if(n % 2 == 0) :
+
+        for i in range(1, int(n ** 0.5) + 1) :
+            if n % i == 0 :
                 ans += 1
-            n //= 2
+                if i != n // i :
+                    ans += 1
+
         print(ans)
