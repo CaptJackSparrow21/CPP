@@ -17,11 +17,18 @@ signed main() {
     sort(b.begin(), b.end());
     sort(g.begin(), g.end());
 
-    int ans = 0;
+    int i = 0, j = 0, ans = 0;
 
-    for(int i=0; i<min(m, n); i++) {
-        if(abs(b[i] - g[i]) < 2)
+    while(i < n && j < m) {
+        if(abs(b[i] - g[j]) <= 1) {
             ans++;
+            i++;
+            j++;
+        }
+        else if(b[i] < g[j])
+            i++;
+        else if(b[i] > g[j])
+            j++;
     }
 
     cout << ans;
