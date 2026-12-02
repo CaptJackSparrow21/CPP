@@ -9,7 +9,7 @@ for i in range(1, limit + 1) :
     fact[i] = fact[i - 1] * i % mod
 
 inv_fact = [1] * (limit + 1)
-inv_fact = pow(fact[limit], mod - 2, mod)
+inv_fact[limit] = pow(fact[limit], mod - 2, mod)
 
 for i in range(limit, 0, -1) :
     inv_fact[i - 1] = inv_fact[i] * i % mod
