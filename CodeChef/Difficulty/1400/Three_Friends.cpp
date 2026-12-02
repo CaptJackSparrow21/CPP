@@ -12,10 +12,11 @@ signed main() {
         int x, y, z;
         cin >> x >> y >> z;
 
-        if(x + z == y)
+        if(x + y + z == 2 * max({x, y, z}))
             cout << "yes\n";
         else 
             cout << "no\n";
+
     }
 
     return 0;
