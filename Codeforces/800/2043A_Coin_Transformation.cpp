@@ -3,12 +3,10 @@ using namespace std;
 #define int long long
 
 int solve(int n) {
-    int ans = 0LL;
-    if(n < 4)
-        ans = 1LL;
+    int ans = 1;
 
     while(n > 3) {
-        ans += 2;
+        ans *= 2;
         n /= 4;
     }
     return ans;
