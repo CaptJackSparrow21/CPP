@@ -10,7 +10,8 @@ signed main() {
     int t; cin >> t;
     while(t--) {
         string s; cin >> s;
-        
+        s[0] = s.back();
+        cout << s << '\n';
     }
 
     return 0;
