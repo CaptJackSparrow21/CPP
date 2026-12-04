@@ -27,7 +27,7 @@ signed main() {
             cout << n - (2 * (k - 1)) << '\n';
         }
         else 
-            cout << "NO\n"
+            cout << "NO\n";
     }
 
     return 0;
