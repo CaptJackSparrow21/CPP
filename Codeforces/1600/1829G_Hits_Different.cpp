@@ -19,14 +19,16 @@ signed main() {
         int prev_row = idx - rc;
         for(int i=0; i<=rc; i++) {
             int curr = (idx + 1) * (idx + 1);
-            dp1[idx] = curr + ((i > 0) ? dp1[prev_rw])
+            dp1[idx] = curr + ((i > 0) ? dp1[prev_row + i - 1] : 0);
+            dp2[idx] = dp1[idx] + ((i < rc) ? dp2[prev_row + i] : 0);
+            idx++;
         }
     }
-
 
     int t; cin >> t;
     while(t--) {
         int n; cin >> n;
+        n--;
         cout << dp2[n] << '\n';
     }
 
