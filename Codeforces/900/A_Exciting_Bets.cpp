@@ -11,7 +11,16 @@ signed main() {
     while(t--) {
         int a, b;
         cin >> a >> b;
-        
+
+        if(a == b) {
+            cout << "0 0\n";
+            continue;
+        }
+
+        int d = abs(a - b);
+        int r = min(a, b) % d;
+
+        cout << d << ' ' << min(r, d - r) << '\n';
     }
 
     return 0;
