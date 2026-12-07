@@ -9,7 +9,17 @@ signed main() {
 
     int t; cin >> t;
     while(t--) {
+        int n, m;
+        cin >> n >> m;
+
+        int ans = 0;
         
+        for(int i=0; i<n; i++) {
+            int x; cin >> x;
+            ans += max(abs(m - x), abs(1 - x));
+        }
+
+        cout << ans << '\n';
     }
 
     return 0;
