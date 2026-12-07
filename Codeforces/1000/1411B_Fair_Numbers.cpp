@@ -7,11 +7,13 @@ bool check(int n) {
 
     while(temp > 0) {
         int digit = temp % 10;
+
         if(digit != 0 && n % digit != 0)
             return false;
 
         temp /= 10;
     }
+
     return true;
 }
 
@@ -23,7 +25,8 @@ signed main() {
     int t; cin >> t;
     while(t--) {
         int n; cin >> n;
-        if(!check(n))
+        
+        while(!check(n))
             n++;
 
         cout << n << '\n';
