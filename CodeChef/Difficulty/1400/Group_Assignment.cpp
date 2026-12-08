@@ -9,7 +9,22 @@ signed main() {
 
     int t; cin >> t;
     while(t--) {
-        
+        int n; cin >> n;
+        unordered_map<int, int> mp;
+        for(int i=0; i<n; i++) {
+            int x; cin >> x;
+            mp[x]++;
+        }
+
+        bool ok = true;
+        for(auto [idx, val] : mp) {
+            if(val % idx != 0) {
+                ok = false;
+                break;
+            }
+        }
+
+        cout << (ok ? "YES\n" : "NO\n");
     }
 
     return 0;
