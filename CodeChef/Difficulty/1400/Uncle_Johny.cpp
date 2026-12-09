@@ -9,7 +9,21 @@ signed main() {
 
     int t; cin >> t;
     while(t--) {
-        
+        int n, k;
+        cin >> n;
+        vector<int> a(n);
+        for(int &i : a) cin >> i;
+        cin >> k;
+        k--;
+        int val = a[k], ans = -1;
+        sort(a.begin(), a.end());
+        for(int i=0; i<n; i++) {
+            if(a[i] == val) {
+                ans = i;
+                break;
+            }
+        }
+        cout << ans + 1 << '\n';
     }
 
     return 0;
