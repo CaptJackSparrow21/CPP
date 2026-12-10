@@ -18,11 +18,14 @@ signed main() {
         for(int i=1; i<n-1; i++) {
             if(p[i] > p[i-1] && p[i] > p[i+1]) {
                 cout << "YES\n";
-                cout << i << ' ' << i + 1 << ' ' << i + 1 << '\n';
+                cout << i << ' ' << i + 1 << ' ' << i + 2 << '\n';
                 found = true;
-                breakl
+                break;
             }
         }
+
+        if(!found)
+            cout << "NO\n";
     }
 
     return 0;
