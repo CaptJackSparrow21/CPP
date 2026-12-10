@@ -24,7 +24,7 @@ signed main() {
         int ans = 0;
 
         for(int mask=0; mask < (1 << m); mask++) {
-            if(__builtin_popcount(mask) < k)
+            if(__builtin_popcount(mask) > k)
                 continue;
 
             bool selected[26] = {};
