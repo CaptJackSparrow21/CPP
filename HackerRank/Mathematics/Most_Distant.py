@@ -33,3 +33,8 @@ for i in range(len(points)) :
     for j in range(i + 1, len(points)) :
         x1, y1 = points[i]
         x2, y2 = points[j]
+
+        d = math.sqrt((x2 - x1) ** 2 + (y2 - y1)** 2)
+        ans = max(ans, d)
+
+print(f"{ans:.6f}")
