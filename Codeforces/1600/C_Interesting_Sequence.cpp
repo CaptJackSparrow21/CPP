@@ -26,14 +26,16 @@ void solve() {
     int ans = n;
     
     for(int i=0; i<60; i++) {
-        if((n & (1 << i)) && !(x & (1 << i))) {
+        if((n & (1LL << i)) && !(x & (1LL << i))) {
             int boundary = ((n >> (i + 1)) + 1) << (i + 1);
             ans = max(ans, boundary);
         }
     }
 
-    if(range(n, ans) == x
-    )
+    if(range(n, ans) == x)
+        cout << ans << '\n';
+    else 
+        cout << -1 << '\n';
 
 }
 
