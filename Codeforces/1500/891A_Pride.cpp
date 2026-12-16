@@ -29,9 +29,15 @@ signed main() {
             g = gcd(g, a[j]);
             if(g == 1) {
                 len = min(len, j - i + 1);
+                break; 
             }
         }
     }
+
+    if(len == LLONG_MAX)
+        cout << -1;
+    else    
+        cout << n + len - 2;
 
     return 0;
 }
