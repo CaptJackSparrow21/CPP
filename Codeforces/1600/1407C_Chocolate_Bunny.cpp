@@ -3,7 +3,7 @@ using namespace std;
 #define int long long
 
 int ask(int i, int j) {
-    cout << "?" << i + 1 << " " << j + 1 << endl;
+    cout << "? " << i + 1 << " " << j + 1 << endl;
     int x; cin >> x;
     if(x == -1)
         exit(0);
@@ -21,8 +21,21 @@ signed main() {
 
     for(int i=1; i<n; i++) {
         int x = ask(mx, i);
-        int y = ask()
+        int y = ask(i, mx);
+
+        if(x > y) {
+            ans[mx] = x;
+            mx = i;
+        }
+        else 
+            ans[i] = y;
     }
+
+    ans[mx] = n;
+
+    cout << "! ";
+    for(int x : ans)
+        cout << x << ' ';
 
     return 0;
 }
