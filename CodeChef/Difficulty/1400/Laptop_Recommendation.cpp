@@ -10,21 +10,29 @@ signed main() {
     int t; cin >> t;
     while(t--) {
         int n; cin >> n;
-        unordered_map<int, int> mp;
-        for(int &i : a) {
-            cin >> i;
-            freq[i]++;
-        }
-        int maxx = *max_element(a.begin(), a.end());
-        vector<int> freq(maxx+1, 0);
+        int freq[11] = {};
 
-        int mx = -1;
-        for(auto [idx, val] : mp) {
-            if(val > mx) {
-                mx = val;
-                freq
-            }
+        for(int i=0; i<n; i++) {
+            int x; cin >> x;
+            freq[x]++;
         }
+
+        int mx = 0, ans = -1, cnt = 0;
+
+        for(int i=1; i<=10; i++) {
+            if(freq[i] > mx) {
+                mx = freq[i];
+                ans = i;
+                cnt = 1;
+            }
+            else if(freq[i] == mx)
+                cnt++;
+        }
+
+        if(cnt > 1)
+            cout << "CONFUSED\n";
+        else 
+            cout << ans << '\n';
     }
 
     return 0;
