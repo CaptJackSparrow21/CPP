@@ -22,8 +22,13 @@ signed main() {
             tv1 = r;   
         else if(tv2 < l)    
             tv2 = r;
-        else 
+        else {
+            cout << "NO\n";
+            return 0;
+        }
     }
+
+    cout << "YES\n";
 
     return 0;
 }
