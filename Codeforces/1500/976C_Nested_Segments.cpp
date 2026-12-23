@@ -8,7 +8,6 @@ signed main() {
     cout.tie(0);
 
     int n; cin >> n;
-    while(n--) {
         int l, r;
         vector<array<int, 3>> a(n);
 
@@ -30,8 +29,17 @@ signed main() {
             int l = seg[0];
             int r = seg[1];
             int idx = seg[2];
+
+            if(r <= mxRight) {
+                cout << idx << ' ' << mxIndex << '\n';
+                return 0;
+            }
+
+            mxRight = r;
+            mxIndex = idx;
         }
-    }
+
+    cout << "-1 -1\n";
 
     return 0;
 }
