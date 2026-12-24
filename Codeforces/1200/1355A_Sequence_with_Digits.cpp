@@ -33,16 +33,20 @@ signed main() {
 
     int t; cin >> t;
     while(t--) {
-        int a1, k;
-        cin >> a1 >> k;
-        vector<int> dp(k + 1, 0);
-        dp[0] = 0, dp[1] = a1;
-        for(int i=2; i<=k; i++) {
-            int prev = dp[i - 1];
-            dp[i] = prev + mn_digit(prev) * mx_digit(prev);
-        }
+        int a, k;
+        cin >> a >> k;
 
-        cout << dp[k];
+        while(k > 1) {
+            int mn = mn_digit(a);
+            int mx = mx_digit(a);
+
+            if(mn == 0)
+                break;
+
+            a += mn * mx;
+            k--;
+        }
+        cout << a << '\n';
     }
 
     return 0;
