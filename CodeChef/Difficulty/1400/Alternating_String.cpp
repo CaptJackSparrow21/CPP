@@ -17,13 +17,8 @@ signed main() {
             else one++;
         }
 
-        int diff = abs(one - zero);
-        if(diff < 2)
-            cout << n << '\n';
-        else if(diff == n)  
-            cout << 1 << '\n';
-        else 
-            cout << max(one, zero) << '\n';
+        int ans = 2 * min(zero, one) + (one != zero);
+        cout << ans << '\n';
     }
 
     return 0;
