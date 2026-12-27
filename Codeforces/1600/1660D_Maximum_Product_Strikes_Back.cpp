@@ -1,3 +1,4 @@
+
 #include<bits/stdc++.h>
 using namespace std;
 #define int long long
@@ -7,15 +8,24 @@ signed main() {
     cin.tie(0);
     cout.tie(0);
 
-    int t; cin >> t;
+    int t;
+    cin >> t;
+
     while(t--) {
-        int n; cin >> n;
+        int n;
+        cin >> n;
+
         vector<int> a(n);
-        for(int &i : a) cin >> i;
-        int best = 0, ansL = 0, ansR = 0;
+        for(int &x : a)
+            cin >> x;
+
+        int best = 0;
+        int ansL = n, ansR = 0;
+
         int l = 0;
 
         while(l < n) {
+
             if(a[l] == 0) {
                 l++;
                 continue;
@@ -23,10 +33,12 @@ signed main() {
 
             int r = l;
             int neg = 0;
-            int firstNeg = -1, lastNeg = -1;
             int totalTwos = 0;
 
+            int firstNeg = -1, lastNeg = -1;
+
             while(r < n && a[r] != 0) {
+
                 if(a[r] < 0) {
                     neg++;
 
@@ -42,28 +54,31 @@ signed main() {
                 r++;
             }
 
-            int curL = l, curR = r - 1;
+            int curL = l;
+            int curR = r - 1;
             int cnt = totalTwos;
 
-            if(neg % 2) {
-                int leftTwos = 0, rightTwos = 0;
+            if(neg % 2 == 1) {
 
-                for(int i=l; i<firstNeg; i++) {
+                int leftTwos = 0;
+                int rightTwos = 0;
+
+                for(int i = l; i < lastNeg; i++) {
                     if(abs(a[i]) == 2)
                         leftTwos++;
                 }
 
-                for(int i=lastNeg+1; i<r; i++) {
+                for(int i = firstNeg + 1; i < r; i++) {
                     if(abs(a[i]) == 2)
                         rightTwos++;
                 }
 
-                if(leftTwos > rightTwos) {
-                    curL = lastNeg + 1;
+                if(leftTwos >= rightTwos) {
+                    curR = lastNeg - 1;
                     cnt = leftTwos;
                 }
                 else {
-                    curR = firstNeg - 1;
+                    curL = firstNeg + 1;
                     cnt = rightTwos;
                 }
             }
@@ -71,13 +86,13 @@ signed main() {
             if(cnt > best) {
                 best = cnt;
                 ansL = curL;
-                ansR = curR;
+                ansR = n - curR - 1;
             }
 
             l = r;
         }
 
-        cout << ansL << ' ' << n - ansR - 1 << '\n';
+        cout << ansL << " " << ansR << '\n';
     }
 
     return 0;
