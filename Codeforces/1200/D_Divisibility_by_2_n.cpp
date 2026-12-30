@@ -9,11 +9,7 @@ signed main() {
 
     int t; cin >> t;
     while(t--) {
-        int n, a, b;
-        cin >> n >> a >> b;
-        set<int> st;
-        st.push(1);
-        for(int i=1; i<=n;)
+        
     }
 
     return 0;
