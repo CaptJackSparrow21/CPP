@@ -3,9 +3,20 @@ using namespace std;
 #define int long long
 
 void solve() {
-    unordered_map<char, int> mp;
-    for(int i=0; i<26; i++)
-        mp[]
+    vector<int> cost(26);
+    for(int &i : cost) cin >> i;
+    string s; cin >> s;
+    vector<bool> present(26, false);
+    for(char c : s)
+        present[c - 'a'] = true;
+
+    int ans = 0;
+    for(int i=0; i<26; i++) {
+        if(!present[i])
+            ans += cost[i];
+    }
+
+    cout << ans << '\n';
 }
 
 signed main() {
